@@ -14,7 +14,7 @@ const Login = () => {
 
     const navigate = useNavigate();
 
-    const API = 'https://mernstack-801b.onrender.com';
+    const API = 'https://mern-zotj.onrender.com';
 
     // Zod validation
     const userSchema = z.object({

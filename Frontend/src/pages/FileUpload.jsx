@@ -14,7 +14,7 @@ import {
 
 import { Button } from "@/components/ui/button";
 
-const UPLOAD_URL = "https://mernstack-801b.onrender.com/file/aws";
+const UPLOAD_URL = "https://mern-zotj.onrender.com/file/aws";
 
 export default function FileUpload({ onSuccess, onError, accept }) {
 
