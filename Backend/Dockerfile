@@ -17,6 +17,8 @@ COPY --from=dependencies --chown=node:node /app/node_modules ./node_modules
 
 COPY --chown=node:node . .
 
+RUN mkdir -p /app/logs && chown -R node:node /app/logs
+
 USER node
 
 EXPOSE 3000
