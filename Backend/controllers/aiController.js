@@ -1,5 +1,5 @@
 
-const { openRouter, gemini} = require('../config/ai');
+const { openRouter} = require('../config/ai');
 const sanitizeHtml = require('sanitize-html');
 
 // OPENROUTER
@@ -47,40 +47,7 @@ const askOpenRouter = async (req, res) => {
 };
 
 
-// GEMINI
-const askGemini = async (req, res) => {
-    try {
-        const { question } = req.body;
 
-        if (typeof question !== 'string' || !question.trim()) {
-            return res.status(400).json({
-                message: "Enter the Question"
-            });
-        }
-
-        const response = await gemini.models.generateContent({
-            model: "gemini-2.5-flash",
-            contents: question
-        });
-
-        const answer = sanitizeHtml(response.text || "", {
-            allowedTags: ['p', 'b', 'h1', 'h2', 'strong', 'table'],
-            allowedAttributes: {}
-        });
-
-        return res.status(200).json({
-            success: true,
-            message: answer
-        });
-
-    } catch (err) {
-        console.error(err);
-        return res.status(500).json({
-            success: false,
-            message: "API Fetch Failed"
-        });
-    }
-};
 
 
 // OPENAI
@@ -120,6 +87,6 @@ const askGemini = async (req, res) => {
 
 module.exports = {
     askOpenRouter,
-    askGemini,
+    
     // askOpenai
 };

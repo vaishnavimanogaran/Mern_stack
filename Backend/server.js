@@ -68,7 +68,7 @@ const connectServer =async ()=>{
 try{
     await connectDB();
     server.listen(PORT,'0.0.0.0',()=>{
-        console.log(`server running on port: http://localhost:$(PORT)`)
+        console.log(`server running on port: https://mern-stack-jr5i.onrender.com:${PORT}`)
     })
 }
 catch(err){

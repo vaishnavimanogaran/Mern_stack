@@ -12,7 +12,7 @@ const diskUpload =  async (req, res, next) => {
 
         const file = await File.create({
             fileName: req.file.filename,
-            fileUrl: `http://localhost:${process.env.PORT}/uploads/${req.file.filename}`,
+            fileUrl: `https://mern-stack-jr5i.onrender.com:${process.env.PORT}/uploads/${req.file.filename}`,
             fileType: req.file.mimetype,
             fileSize: req.file.size,
         });
